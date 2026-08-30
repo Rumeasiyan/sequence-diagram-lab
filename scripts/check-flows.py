@@ -6,8 +6,10 @@ renders broken rather than erroring, a scenario heading with no diagram under it
 that makes a reader think they have missed something. None of them stop the lab from building, and
 all of them make it wrong.
 
-It is deliberately not clever. It does not parse Mermaid — it checks the handful of things that have
-actually gone wrong, and says plainly what to do about each.
+It is deliberately not clever, and it does not parse Mermaid — `scripts/check-mermaid.mjs` does that
+with Mermaid's own parser. The guessing version of that check was wrong in both directions: it
+rejected parentheses in participant names, which parse fine, and allowed semicolons in note text,
+which do not.
 """
 import glob
 import os
@@ -69,14 +71,6 @@ def check(path: str) -> tuple[int, int]:
         for index, block in enumerate(blocks, 1):
             if not block.strip().startswith("sequenceDiagram"):
                 fail(name, f"{label} diagram {index} is not a `sequenceDiagram`")
-            for line in block.split("\n"):
-                stripped = line.strip()
-                if stripped.startswith(("participant ", "actor ")) and "(" in stripped:
-                    fail(
-                        name,
-                        f"{label}: a parenthesis in a participant name renders broken rather than "
-                        f"erroring — write `Email port`, not `Email (port)` — {stripped}",
-                    )
 
     return expected, diagrams
 

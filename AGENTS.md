@@ -144,11 +144,12 @@ read: `01-access`, `02-commerce`. The numeric prefix controls order and is strip
 
 ### Mermaid rules the checker enforces
 
-These are rejected because they fail in ways that are hard to notice:
+Every diagram is parsed with **Mermaid's own parser**, so anything it rejects fails the build rather
+than reaching a reader as an error message on the page. On top of that, the structural checks:
 
 | Not allowed | Why |
 | :--- | :--- |
-| A parenthesis in a participant name | Renders broken rather than erroring. Use `Email port`, not `Email (port)` |
+| **A semicolon in message or note text** | Mermaid reads it as a statement separator, so the diagram fails to render. Use a dash or a full stop |
 | A diagram that is not `sequenceDiagram` | This lab is for sequences; a flowchart belongs elsewhere |
 | A `## N.` section with no diagram, or more than one | The navigation would claim a scenario that is not there |
 | A diagram above the first `## N.` | It would never be shown |

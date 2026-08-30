@@ -19,8 +19,8 @@
     "build": "tsc -b && vite build",
     "preview": "vite preview",
     "lint": "oxlint",
-    "check:flows": "python3 scripts/check-flows.py",
-    "check": "tsc -b --noEmit && oxlint && python3 scripts/check-flows.py"
+    "check:flows": "python3 scripts/check-flows.py && node scripts/check-mermaid.mjs flows",
+    "check": "tsc -b --noEmit && oxlint && python3 scripts/check-flows.py && node scripts/check-mermaid.mjs flows"
   },
   "dependencies": {
     "marked": "^17.0.4",
