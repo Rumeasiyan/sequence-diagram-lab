@@ -1,0 +1,66 @@
+@import 'tailwindcss';
+
+/* One palette per theme, defined as tokens so every surface reads from the same place. Light is
+   defined on bare :root and dark only redefines — a colour whose only definition lives inside a
+   theme block is a colour that disappears in the other theme. */
+:root {
+  --bg: #f2f1ee;
+  --panel: #ffffff;
+  --line: #dcd8d1;
+  --text: #1c1b1a;
+  --muted: #6f6a62;
+  --faint: #97918a;
+  --accent: #1c1b1a;
+  --accent-text: #ffffff;
+  --quote: #faf9f7;
+}
+
+:root[data-theme='dark'] {
+  --bg: #1a1a1e;
+  --panel: #232329;
+  --line: #35353d;
+  --text: #e8e6e3;
+  --muted: #9d988f;
+  --faint: #75706a;
+  --accent: #e8e6e3;
+  --accent-text: #1a1a1e;
+  --quote: #202026;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+}
+
+.prose-flow p { margin: 0 0 0.75rem; }
+.prose-flow p:last-child { margin-bottom: 0; }
+.prose-flow strong { font-weight: 600; }
+.prose-flow em { font-style: italic; }
+.prose-flow code {
+  font-size: 0.9em;
+  background: color-mix(in srgb, var(--text) 8%, transparent);
+  padding: 0.1em 0.35em;
+  border-radius: 3px;
+}
+.prose-flow a { text-decoration: underline; }
+
+.flow-diagram svg { max-width: none; height: auto; }
+
+.viewer-btn {
+  min-width: 2rem;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  border-radius: 4px;
+  padding: 0.25rem 0.5rem;
+  font-size: 14px;
+  line-height: 1;
+}
+.viewer-btn:hover { background: color-mix(in srgb, var(--text) 6%, var(--panel)); }
+
+kbd {
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  padding: 0 0.3em;
+  font-family: ui-monospace, monospace;
+  font-size: 0.95em;
+}

@@ -1,0 +1,42 @@
+{
+  "name": "sequence-diagram-lab",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Write sequence diagrams in Markdown, one per scenario, and read them in a browser with search, dark mode and pan-zoom",
+  "keywords": [
+    "sequence-diagram",
+    "mermaid",
+    "documentation",
+    "diagrams-as-code",
+    "markdown",
+    "system-design",
+    "architecture"
+  ],
+  "license": "MIT",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -b && vite build",
+    "preview": "vite preview",
+    "lint": "oxlint",
+    "check:flows": "python3 scripts/check-flows.py",
+    "check": "tsc -b --noEmit && oxlint && python3 scripts/check-flows.py"
+  },
+  "dependencies": {
+    "marked": "^17.0.4",
+    "mermaid": "^11.13.0",
+    "react": "^19.2.8",
+    "react-dom": "^19.2.8"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.3.3",
+    "@types/node": "^24.13.3",
+    "@types/react": "^19.2.17",
+    "@types/react-dom": "^19.2.3",
+    "@vitejs/plugin-react": "^6.0.4",
+    "oxlint": "^1.75.0",
+    "tailwindcss": "^4.3.3",
+    "typescript": "~6.0.2",
+    "vite": "^8.2.0"
+  }
+}
