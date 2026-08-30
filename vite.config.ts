@@ -9,8 +9,13 @@ export default defineConfig({
   base: './',
   plugins: [react(), tailwindcss()],
   server: {
-    // Pinned so the URL is predictable when other dev servers are running.
+    // A preference, not a requirement. `strictPort: true` was here first, for a predictable URL —
+    // which is the wrong trade for a template someone has just cloned: the first thing it did was
+    // refuse to start because an unrelated dev server already held the port.
+    //
+    // Vite's default is to take the next free port and print the real one, so the URL stays
+    // knowable without the lab ever failing to open. Knowing *which* lab you are looking at is the
+    // page title's job, not the port's.
     port: 5174,
-    strictPort: true,
   },
 })
